@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Phishvanta 2.0 🛡️
 
 An AI-powered web application designed to detect and prevent phishing attacks by analyzing URL lexical features in real-time. Built with Python, Flask, and Machine Learning.
@@ -20,3 +21,10 @@ An AI-powered web application designed to detect and prevent phishing attacks by
    ```bash
    git clone [https://github.com/supriyagoudar53/phishvanta-2.0.git](https://github.com/supriyagoudar53/phishvanta-2.0.git)
    cd "phishvanta 2.0"
+=======
+# Welcome to GitHub Desktop!
+
+This is your README. READMEs are where you can communicate what your project is and how to use it.
+
+Write your name on line 6, save it, and then head back to GitHub Desktop.
+>>>>>>> a4a7698bfe0e215d431c04f2d6b03ee77bdba9c8

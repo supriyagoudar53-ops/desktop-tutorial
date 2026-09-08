@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Verify Email | Phishvanta 2.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="auth-card">
+    <h2>PHISHVANTA 2.0</h2>
+    <h3 style="margin: 15px 0; color: var(--muted);">VERIFY YOUR EMAIL</h3>
+    <p style="margin-bottom: 10px;">We've sent a verification link to:</p>
+    <p style="color: var(--accent); font-weight: bold; margin-bottom: 15px;">{{ email }}</p>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 20px;">Please verify your email to continue.</p>
+    <a href="/scanner" style="display: block; background: var(--border); padding: 10px; color: var(--text); font-weight: bold;">[ RESEND VERIFICATION EMAIL ]</a>
+    <p style="margin-top: 15px; font-size: 12px;"><a href="/login">Back to Login</a></p>
+  </div>
+</body>
+</html>

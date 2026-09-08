@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Scanner | Phishvanta 2.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">PHISHVANTA 2.0</div>
+    <nav class="nav-links">
+      <a href="/">Home</a><a href="/scanner">Scanner</a><a href="/history">History</a><a href="/how-it-works">How It Works</a>
+    </nav>
+    <div style="font-size: 12px;">
+      {% if current_user.is_authenticated %}
+        ☑ {{ current_user.username }} | <a href="/logout" style="color: var(--danger);">Logout</a>
+      {% else %}
+        <a href="/login">[ LOGIN ]</a>
+      {% endif %}
+    </div>
+  </header>
+  
+  <main class="container">
+    <h2 style="margin-bottom: 5px;">WEBSITE SECURITY SCANNER</h2>
+    <p style="color: var(--muted); margin-bottom: 25px;">Analyze a URL for phishing threats</p>
+    
+    <form action="/scanner" method="POST" class="search-form">
+      <input type="text" name="url" value="{{ url_input }}" placeholder="https://example.com" required>
+      <button type="submit">[ ANALYZE ]</button>
+    </form>
+
+    {% if result %}
+    <div class="results-card">
+      <h3 style="letter-spacing: 1px; margin-bottom: 15px;">ANALYSIS RESULT</h3>
+      <div class="verdict {{ result.verdict.lower() }}">
+        {% if result.verdict == "PHISHING" %}
+          ⚠️ POTENTIAL PHISHING
+        {% else %}
+          ✅ LEGITIMATE
+        {% endif %}
+      </div>
+      <p>Confidence: <strong>{{ result.confidence }}%</strong></p>
+      <p>Risk Level: <strong style="color: {{ 'var(--danger)' if result.verdict == 'PHISHING' else 'var(--accent)' }};">{{ 'HIGH' if result.verdict == 'PHISHING' else 'LOW' }}</strong></p>
+
+      <h4 style="margin-top: 20px; border-bottom: 1px solid var(--border); padding-bottom: 5px;">URL FEATURE ANALYSIS</h4>
+      <div style="margin-top: 10px; font-size: 14px; line-height: 1.8;">
+        <p>URL Length: <strong>{{ result.features.links_tags }}</strong></p>
+        <p>HTTPS: <strong>{{ '✓' if result.features.https_token == 1 else '✗' }}</strong></p>
+        <p>IP Address: <strong>{{ 'Yes' if result.features.abnormal_url == -1 else 'No' }}</strong></p>
+        <p>Special Characters: <strong>{{ 'High' if result.features.domain_reg == -1 else 'Normal' }}</strong></p>
+      </div>
+
+      <div style="margin-top: 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px;">
+        <strong>DETECTION ENGINE</strong><br>
+        Machine Learning Based URL Classification
+      </div>
+    </div>
+    {% endif %}
+  </main>
+  <footer>FOOTER</footer>
+</body>
+</html>

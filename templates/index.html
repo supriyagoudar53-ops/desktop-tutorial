@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Phishvanta 2.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">PHISHVANTA 2.0</div>
+    <nav class="nav-links">
+      <a href="/">Home</a><a href="/scanner">Scanner</a><a href="/how-it-works">How It Works</a><a href="/about">About</a>
+    </nav>
+    <div class="auth-btns">
+      <a href="/login">[ LOGIN ]</a><a href="/register">[ SIGN UP ]</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>EXPOSE THREATS<br>IN SILENCE.</h1>
+      <p>AI-powered phishing website detection.<br>Analyze suspicious URLs before you visit them.</p>
+      <form action="/scanner" method="POST" class="search-form">
+        <input type="text" name="url" placeholder="Enter website URL" required>
+        <button type="submit">[ ANALYZE → ]</button>
+      </form>
+    </section>
+  </main>
+  <footer>FOOTER</footer>
+</body>
+</html>

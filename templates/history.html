@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Scan History | Phishvanta 2.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">PHISHVANTA 2.0</div>
+    <nav class="nav-links">
+      <a href="/scanner">Scanner</a><a href="/history">History</a>
+    </nav>
+    <div style="font-size: 12px;">☑ {{ current_user.username }} ▼</div>
+  </header>
+  
+  <main class="container">
+    <h2 style="margin-bottom: 20px;">SCAN HISTORY</h2>
+    <table>
+      <thead>
+        <tr><th>URL</th><th>RESULT</th><th>CONFIDENCE</th><th>DATE</th></tr>
+      </thead>
+      <tbody>
+        {% if history %}
+          {% for item in history %}
+          <tr>
+            <td>■ {{ item[0] }}</td>
+            <td style="color: {{ 'var(--danger)' if item[1] == 'PHISHING' else 'var(--accent)' }}; font-weight: bold;">
+              {{ item[1] }}
+            </td>
+            <td>{{ item[2] }}%</td>
+            <td style="color: var(--muted); font-size: 12px;">{{ item[3] }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4" style="color: var(--muted);">No scan records found.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </main>
+  <footer>FOOTER</footer>
+</body>
+</html>

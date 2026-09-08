@@ -1,0 +1,183 @@
+:root {
+  --bg: #0d0e12;
+  --card-bg: #13151c;
+  --border: #232733;
+  --text: #e0e6ed;
+  --muted: #7b849b;
+  --accent: #00ff88;
+  --danger: #ff4757;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  font-family: 'Courier New', Courier, monospace; 
+}
+
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  display: flex; 
+  flex-direction: column; 
+  min-height: 100vh; 
+}
+
+a { 
+  color: var(--accent); 
+  text-decoration: none; 
+}
+
+.navbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20px 40px; 
+  border-bottom: 1px solid var(--border); 
+}
+
+.logo { 
+  font-size: 20px; 
+  font-weight: bold; 
+  letter-spacing: 2px; 
+}
+
+.nav-links a { 
+  margin: 0 15px; 
+  color: var(--muted); 
+}
+
+.nav-links a:hover { 
+  color: var(--text); 
+}
+
+.auth-btns a { 
+  margin-left: 10px; 
+  padding: 6px 12px; 
+  border: 1px solid var(--border); 
+}
+
+.container { 
+  max-width: 900px; 
+  margin: 40px auto; 
+  padding: 0 20px; 
+  width: 100%; 
+  flex: 1; 
+}
+
+.hero { 
+  text-align: center; 
+  margin-bottom: 50px; 
+}
+
+.hero h1 { 
+  font-size: 32px; 
+  letter-spacing: 3px; 
+  margin-bottom: 15px; 
+}
+
+.hero p { 
+  color: var(--muted); 
+  margin-bottom: 25px; 
+  line-height: 1.6; 
+}
+
+.search-form { 
+  display: flex; 
+  gap: 10px; 
+  justify-content: center; 
+  margin-bottom: 15px; 
+}
+
+.search-form input { 
+  flex: 1; 
+  max-width: 500px; 
+  background: var(--card-bg); 
+  border: 1px solid var(--border); 
+  padding: 12px; 
+  color: var(--text); 
+}
+
+.search-form button { 
+  background: var(--accent); 
+  color: #000; 
+  border: none; 
+  padding: 12px 20px; 
+  font-weight: bold; 
+  cursor: pointer; 
+}
+
+.auth-card { 
+  max-width: 400px; 
+  margin: 60px auto; 
+  background: var(--card-bg); 
+  padding: 30px; 
+  border: 1px solid var(--border); 
+  text-align: center; 
+}
+
+.auth-card input { 
+  width: 100%; 
+  background: var(--bg); 
+  border: 1px solid var(--border); 
+  padding: 10px; 
+  color: var(--text); 
+  margin-bottom: 15px; 
+}
+
+.auth-card button { 
+  width: 100%; 
+  background: var(--accent); 
+  color: #000; 
+  border: none; 
+  padding: 12px; 
+  font-weight: bold; 
+  cursor: pointer; 
+  margin-top: 10px; 
+}
+
+.results-card { 
+  background: var(--card-bg); 
+  border: 1px solid var(--border); 
+  padding: 25px; 
+  margin-top: 30px; 
+}
+
+.verdict { 
+  font-size: 20px; 
+  font-weight: bold; 
+  margin: 15px 0; 
+}
+
+.verdict.phishing { 
+  color: var(--danger); 
+}
+
+.verdict.legitimate { 
+  color: var(--accent); 
+}
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 20px; 
+}
+
+th, td { 
+  text-align: left; 
+  padding: 12px; 
+  border-bottom: 1px solid var(--border); 
+}
+
+th { 
+  color: var(--muted); 
+}
+
+footer { 
+  text-align: center; 
+  padding: 20px; 
+  border-top: 1px solid var(--border); 
+  color: var(--muted); 
+  font-size: 12px; 
+  margin-top: auto; 
+}
